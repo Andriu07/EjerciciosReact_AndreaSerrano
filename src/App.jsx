@@ -12,6 +12,12 @@ function App() {
   const [num2, setNum2] = useState(0);
   const [resultado, setResultado] = useState(0);
 
+ const eliminarTarea =(index)=>{
+  const nuevasTareas =[...tareas];
+  nuevasTareas.splice(index, 1);
+  setTareas(nuevasTareas);
+ }
+
  
   const multiplicar = ()=>{
     let multiplicacion = num1 * num2;
@@ -86,6 +92,7 @@ function App() {
       <Boton label="Division" onClick={dividir}/>
       <hr />
             <h2>Resultado: {resultado}</h2>
+            <Boton label = "Eliminar tarea" onClick={eliminarTarea}/>
 
 
       <h2>TODO:Administrador de tareas</h2>
